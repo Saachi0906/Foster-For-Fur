@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foster for Fur</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1>Foster for Fur</h1>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#adoption">Adoption</a>
+        <a href="#sponsor">Sponsor</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a href="#get-involved">Get Involved</a>
+        <a href="#adopt">Apply to Adopt</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="hero-inner">
+        <h2>Give Rescued Dogs a Loving Home</h2>
+        <p>Your kindness changes lives. Join us and help provide safety, love, and forever families for rescued dogs.</p>
+    </div>
+</div>
+
+<section id="about">
+    <h3>About Us</h3>
+    <p>Foster for Fur rescues abandoned and stray dogs, cares for them, and works to place them with loving families. Every dog deserves compassion, a safe home, and a second chance.</p>
+</section>
+
+<section id="adoption">
+    <h3>Adopt a Rescued Friend</h3>
+    <p>Meet a few of the dogs waiting for a family. Send an adoption application and our team will help you find the right match.</p>
+    <div class="adoption-listings">
+        <div class="adoption-card">
+            <img src="Images/dog1.jpg" alt="Buddy">
+            <div class="content">
+                <h4>Buddy</h4>
+                <p>2-year-old fellow who loves fetch and cuddle time. Great with kids and other pets.</p>
+            </div>
+        </div>
+        <div class="adoption-card">
+            <img src="Images/dog2.jpg" alt="Lucy">
+            <div class="content">
+                <h4>Lucy</h4>
+                <p>3-year-old sweet girl who enjoys long walks and gentle play. Loyal and affectionate.</p>
+            </div>
+        </div>
+        <div class="adoption-card">
+            <img src="Images/dog3.jpg" alt="Max">
+            <div class="content">
+                <h4>Max</h4>
+                <p>1-year-old active companion who loves adventure. Ideal for families with energy to spare.</p>
+            </div>
+        </div>
+    </div>
+    <p class="section-action"><a class="action-link" href="#adopt">Start an adoption application</a></p>
+</section>
+
+<section id="sponsor">
+    <h3>Sponsor a Dog</h3>
+    <p>Not ready to adopt? Sponsor food, veterinary care, or a safe place to stay for a dog in our care. Tell us how you’d like to help and we’ll get in touch.</p>
+    <form action="/submit" method="POST">
+        <input type="hidden" name="inquiry_type" value="sponsor">
+        <label for="sponsor-name">Name</label><input type="text" id="sponsor-name" name="name" maxlength="100" autocomplete="name" required>
+        <label for="sponsor-email">Email</label><input type="email" id="sponsor-email" name="email" maxlength="254" autocomplete="email" required>
+        <label for="sponsor-phone">Phone (optional)</label><input type="tel" id="sponsor-phone" name="phone" maxlength="30" autocomplete="tel">
+        <label for="sponsor-support">How would you like to sponsor?</label>
+        <select id="sponsor-support" name="support" required><option value="">Choose an option</option><option>Food and supplies</option><option>Veterinary care</option><option>Foster care</option><option>Monthly sponsorship</option><option>Something else</option></select>
+        <label for="sponsor-details">Message (optional)</label><textarea id="sponsor-details" name="details" rows="4" maxlength="5000" placeholder="Share any details or questions"></textarea>
+        <div class="form-trap" aria-hidden="true"><label for="sponsor-website">Leave this field empty</label><input type="text" id="sponsor-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Send Sponsorship Inquiry</button>
+    </form>
+</section>
+
+<section id="adopt">
+    <h3>Adoption Application</h3>
+    <p>Share a little about yourself and the home you can offer. We’ll follow up to talk through next steps.</p>
+    <form action="/submit" method="POST">
+        <input type="hidden" name="inquiry_type" value="adoption">
+        <label for="application-name">Name</label><input type="text" id="application-name" name="name" maxlength="100" autocomplete="name" required>
+        <label for="application-email">Email</label><input type="email" id="application-email" name="email" maxlength="254" autocomplete="email" required>
+        <label for="application-phone">Phone (optional)</label><input type="tel" id="application-phone" name="phone" maxlength="30" autocomplete="tel">
+        <label for="application-animal">Which dog are you interested in?</label><select id="application-animal" name="animal" required><option value="">Choose a dog</option><option>Buddy</option><option>Lucy</option><option>Max</option><option>Not sure yet</option></select>
+        <label for="application-details">Tell us about your home and plans</label><textarea id="application-details" name="details" rows="5" maxlength="5000" required></textarea>
+        <div class="form-trap" aria-hidden="true"><label for="application-website">Leave this field empty</label><input type="text" id="application-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Send Adoption Application</button>
+    </form>
+</section>
+
+<section id="gallery">
+    <h3>Photo Gallery</h3>
+    <div class="gallery">
+        <button class="gallery-item" type="button" data-title="Pluto" data-description="Hi! This is Pluto. He is 2 years old and he was rescued two months ago. He is currently being fostered in Pune and waiting for his forever parents to come pick him up!">
+            <img src="Images/gallery1.jpg" alt="Tan and white dog resting indoors"><span>View dog info</span>
+        </button>
+        <button class="gallery-item" type="button" data-title="Maxwell" data-description="Hi! This is Maxwell. He is 4 years old and he was rescued six months ago. He is currently being fostered in Mumbai and waiting for his forever parents to come pick him up!">
+            <img src="Images/gallery2.jpg" alt="Brown dog resting near steps"><span>View dog info</span>
+        </button>
+        <button class="gallery-item" type="button" data-title="Goldfish" data-description="Hi! This is Goldfish. She is 1.5 years old and she was rescued two months ago. She is currently being fostered in Bangalore and waiting for her forever parents to come pick her up!">
+            <img src="Images/gallery3.jpg" alt="Tan and white dog curled up"><span>View dog info</span>
+        </button>
+        <button class="gallery-item" type="button" data-title="Axl" data-description="Hi! This is Axl. He is 1 year old and he was rescued four months ago. He is currently being fostered in Pune and waiting for his forever parents to come pick him up!">
+            <img src="Images/gallery4.jpg" alt="Cream and black dog resting on steps"><span>View dog info</span>
+        </button>
+    </div>
+    <dialog class="gallery-dialog" aria-labelledby="gallery-dialog-title">
+        <button class="dialog-close" type="button" aria-label="Close dog information">&times;</button>
+        <img class="dialog-image" src="" alt="">
+        <h4 id="gallery-dialog-title"></h4>
+        <p class="dialog-description"></p>
+        <a class="action-link" href="#contact">Ask us about this dog</a>
+    </dialog>
+</section>
+
+<section id="contact">
+    <h3>Contact Us</h3>
+    <p>Seen an animal that needs help? Tell us where they are and what they need. We’ll contact you to coordinate care.</p>
+    <form action="/submit" method="POST">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" maxlength="100" autocomplete="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your email" maxlength="254" autocomplete="email" required>
+
+        <label for="phone">Phone (optional)</label>
+        <input type="tel" id="phone" name="phone" placeholder="A number we can reach you at" maxlength="30" autocomplete="tel">
+
+        <label for="animal">Animal</label>
+        <input type="text" id="animal" name="animal" placeholder="For example, dog, cat, or bird" maxlength="100" required>
+
+        <label for="location">Where is the animal?</label>
+        <input type="text" id="location" name="location" placeholder="Area, city, or a nearby landmark" maxlength="200" required>
+
+        <label for="details">What happened, and what help is needed?</label>
+        <textarea id="details" name="details" rows="5" maxlength="5000" placeholder="Describe the animal’s condition and anything else we should know" required></textarea>
+
+        <div class="form-trap" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit">Send Rescue Report</button>
+    </form>
+</section>
+
+<section id="get-involved">
+    <h3>Other Ways to Connect</h3>
+    <p>Interested in adopting, volunteering, or asking us something? Choose the form that fits, and your message will be sent to our team.</p>
+    <div class="inquiry-forms">
+        <form action="/submit" method="POST">
+            <h4>Adoption Inquiry</h4>
+            <input type="hidden" name="inquiry_type" value="adoption">
+            <label for="adoption-name">Name</label>
+            <input type="text" id="adoption-name" name="name" placeholder="Your name" maxlength="100" autocomplete="name" required>
+            <label for="adoption-email">Email</label>
+            <input type="email" id="adoption-email" name="email" placeholder="Your email" maxlength="254" autocomplete="email" required>
+            <label for="adoption-phone">Phone (optional)</label>
+            <input type="tel" id="adoption-phone" name="phone" placeholder="A number we can reach you at" maxlength="30" autocomplete="tel">
+            <label for="adoption-animal">Which dog are you interested in?</label>
+            <select id="adoption-animal" name="animal" required>
+                <option value="">Choose a dog</option>
+                <option>Buddy</option>
+                <option>Lucy</option>
+                <option>Max</option>
+                <option>Not sure yet</option>
+            </select>
+            <label for="adoption-details">Tell us a little about your home and plans</label>
+            <textarea id="adoption-details" name="details" rows="4" maxlength="5000" required></textarea>
+            <div class="form-trap" aria-hidden="true"><label for="adoption-website">Leave this field empty</label><input type="text" id="adoption-website" name="website" tabindex="-1" autocomplete="off"></div>
+            <button type="submit">Send Adoption Inquiry</button>
+        </form>
+
+        <form action="/submit" method="POST">
+            <h4>Volunteer Inquiry</h4>
+            <input type="hidden" name="inquiry_type" value="volunteer">
+            <label for="volunteer-name">Name</label>
+            <input type="text" id="volunteer-name" name="name" placeholder="Your name" maxlength="100" autocomplete="name" required>
+            <label for="volunteer-email">Email</label>
+            <input type="email" id="volunteer-email" name="email" placeholder="Your email" maxlength="254" autocomplete="email" required>
+            <label for="volunteer-phone">Phone (optional)</label>
+            <input type="tel" id="volunteer-phone" name="phone" placeholder="A number we can reach you at" maxlength="30" autocomplete="tel">
+            <label for="volunteer-availability">When are you generally available?</label>
+            <input type="text" id="volunteer-availability" name="availability" placeholder="Days, times, or weekends" maxlength="200" required>
+            <label for="volunteer-details">How would you like to help?</label>
+            <textarea id="volunteer-details" name="details" rows="4" maxlength="5000" required></textarea>
+            <div class="form-trap" aria-hidden="true"><label for="volunteer-website">Leave this field empty</label><input type="text" id="volunteer-website" name="website" tabindex="-1" autocomplete="off"></div>
+            <button type="submit">Send Volunteer Inquiry</button>
+        </form>
+
+        <form action="/submit" method="POST">
+            <h4>General Inquiry</h4>
+            <input type="hidden" name="inquiry_type" value="general">
+            <label for="general-name">Name</label>
+            <input type="text" id="general-name" name="name" placeholder="Your name" maxlength="100" autocomplete="name" required>
+            <label for="general-email">Email</label>
+            <input type="email" id="general-email" name="email" placeholder="Your email" maxlength="254" autocomplete="email" required>
+            <label for="general-topic">Topic</label>
+            <input type="text" id="general-topic" name="topic" placeholder="What is your message about?" maxlength="150" required>
+            <label for="general-details">Message</label>
+            <textarea id="general-details" name="details" rows="4" maxlength="5000" required></textarea>
+            <div class="form-trap" aria-hidden="true"><label for="general-website">Leave this field empty</label><input type="text" id="general-website" name="website" tabindex="-1" autocomplete="off"></div>
+            <button type="submit">Send General Inquiry</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    &copy; 2026 Foster for Fur | All Rights Reserved
+</footer>
+<script>
+    const galleryDialog = document.querySelector('.gallery-dialog');
+    const dialogImage = galleryDialog.querySelector('.dialog-image');
+    document.querySelectorAll('.gallery-item').forEach((item) => {
+        item.addEventListener('click', () => {
+            const image = item.querySelector('img');
+            dialogImage.src = image.src;
+            dialogImage.alt = image.alt;
+            galleryDialog.querySelector('h4').textContent = item.dataset.title;
+            galleryDialog.querySelector('.dialog-description').textContent = item.dataset.description;
+            galleryDialog.showModal();
+        });
+    });
+    galleryDialog.querySelector('.dialog-close').addEventListener('click', () => galleryDialog.close());
+    galleryDialog.addEventListener('click', (event) => {
+        if (event.target === galleryDialog) galleryDialog.close();
+    });
+    galleryDialog.querySelector('.action-link').addEventListener('click', () => galleryDialog.close());
+</script>
+</body>
+</html>
