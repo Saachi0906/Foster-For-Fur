@@ -51,7 +51,47 @@ def result_page(status, title, message):
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
+    def is_public_file(self):
+        path = Path(self.translate_path(self.path)).resolve()
 
+        try:
+            relative = path.relative_to(ROOT)
+        except ValueError:
+            return False
+
+        if any(part.startswith(".") for part in relative.parts):
+            return False
+
+        if path == ROOT:
+            return True
+
+        if not path.is_file():
+            return False
+
+        return path.suffix.lower() in {
+            ".html", ".css", ".js",
+            ".png", ".jpg", ".jpeg",
+            ".gif", ".webp", ".svg",
+            ".ico", ".avif", ".woff", ".woff2"
+        }
+
+    def do_GET(self):
+        if not self.is_public_file():
+            self.send_error(403)
+            return
+
+        super().do_GET()
+
+    def do_HEAD(self):
+        if not self.is_public_file():
+            self.send_error(403)
+            return
+
+        super().do_HEAD()
+
+    def list_directory(self, path):
+        self.send_error(403)
+        return None
     def do_POST(self):
         if self.path != "/submit":
             self.send_error(404)
@@ -137,4 +177,4 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"Foster for Fur running at http://localhost:{PORT}")
-    ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
