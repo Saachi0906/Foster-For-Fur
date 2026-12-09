@@ -12,15 +12,28 @@ python3 server.py
 
 Then open <http://localhost:8000>. The server hosts the static site and handles all form submissions at `/submit`.
 
-## Set up Gmail delivery
+## Receive form submissions at your email
 
-The site sends all submissions to `saachig2106@gmail.com` by default. To send them, configure Gmail SMTP once:
+Configure your own SMTP account and inbox in a local `.env` file. The checked-in `.env.example` is a template; replace every placeholder before starting the server.
 
-1. Turn on 2-Step Verification for the Google account `saachig2106@gmail.com`.
-2. Create an App Password in that account's Google Account security settings. Use the 16-character app password, not your normal Gmail password.
-3. Copy `.env.example` to `.env` in this folder and replace `SMTP_PASSWORD` with the app password. Keep `.env` private; it is excluded from Git.
-4. Stop the server with Control+C, then run `python3 server.py` again.
+For Gmail:
 
-The `.env.example` file is prefilled for Gmail and the requested inbox. The sender is also set to that Gmail account, so authenticate with that account's App Password. If Google does not offer App Passwords for the account, use an SMTP provider that supplies SMTP credentials and update the SMTP settings.
+1. Choose the Gmail account you want the site to send mail from. Enable 2-Step Verification and create an App Password in that account's Google Account security settings. Use the App Password, not your normal Gmail password.
+2. Copy `.env.example` to `.env` in this folder.
+3. In `.env`, set `SMTP_USERNAME` to your Gmail address, `SMTP_PASSWORD` to its App Password, and `FOSTER_FROM_EMAIL` to that same Gmail address.
+4. Set `FOSTER_TO_EMAIL` to the inbox where you want to receive form submissions. This can be a different address from the sender.
+5. Keep `.env` private; it is excluded from Git. Restart the server after changing it.
 
-A form shows success only after Gmail accepts the message. Check the Terminal output if sending fails; the detailed SMTP error appears there. Messages can still be filtered into Spam by the recipient mailbox.
+Example (replace these values with your own):
+
+```dotenv
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_USE_SSL=true
+SMTP_USERNAME=your-sender@gmail.com
+SMTP_PASSWORD=your-16-character-app-password
+FOSTER_FROM_EMAIL=your-sender@gmail.com
+FOSTER_TO_EMAIL=your-inbox@example.com
+```
+
+For another email provider, use the SMTP host, port, encryption mode, username, and password supplied by that provider. The sender address must be allowed by your SMTP account. A form shows success only after the SMTP server accepts the message. If sending fails, check the server's Terminal output for the SMTP error. Messages may be filtered into Spam by the recipient mailbox.

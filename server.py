@@ -28,7 +28,7 @@ def load_local_settings():
 
 load_local_settings()
 PORT = int(os.getenv("PORT", "8000"))
-RECIPIENT = os.getenv("FOSTER_TO_EMAIL", "saachig2106@gmail.com")
+RECIPIENT = os.getenv("FOSTER_TO_EMAIL", "")
 FROM_EMAIL = os.getenv("FOSTER_FROM_EMAIL", os.getenv("SMTP_USERNAME", ""))
 SUBJECTS = {
     "rescue": "New animal rescue report", "adoption": "New adoption inquiry",
@@ -96,8 +96,8 @@ class Handler(SimpleHTTPRequestHandler):
                 self.respond(*result_page(400, "Please check your inquiry", "Choose how you would like to sponsor, then try again.")); return
             extra = [f"Sponsorship: {form['support']}"]
 
-        if not FROM_EMAIL or not os.getenv("SMTP_USERNAME") or not os.getenv("SMTP_PASSWORD"):
-            self.log_error("SMTP is not configured (set SMTP_USERNAME and SMTP_PASSWORD in .env)")
+        if not RECIPIENT or not FROM_EMAIL or not os.getenv("SMTP_USERNAME") or not os.getenv("SMTP_PASSWORD"):
+            self.log_error("Email is not configured (set FOSTER_TO_EMAIL, SMTP_USERNAME, and SMTP_PASSWORD in .env)")
             self.respond(*result_page(503, "Email is not configured yet", "We could not send your message right now. Please try again later."))
             return
         message = EmailMessage()
